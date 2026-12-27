@@ -49,7 +49,7 @@ jobs:
       REPOSITORY: ${{ github.repository }}
       LIVE: >-
         ${{ github.ref == 'refs/heads/main' && vars.TRACK_FIREFOX != 'false' &&
-            (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry-run == false)) }}
+            ((github.event_name == 'schedule' && github.repository == 'aurora-silicon/alarm-aurora') || (github.event_name == 'workflow_dispatch' && inputs.dry-run == false)) }}
       AUTO_MERGE: ${{ vars.AUTO_MERGE_FIREFOX != 'false' }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

@@ -69,7 +69,7 @@ jobs:
           fi
   delivery:
     needs: resolve
-    if: needs.resolve.outputs.should-publish == 'true'
+    if: needs.resolve.outputs.should-publish == 'true' && github.repository == 'aurora-silicon/alarm-aurora'
     strategy:
       fail-fast: false
       matrix:

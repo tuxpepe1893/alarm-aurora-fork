@@ -43,7 +43,7 @@ jobs:
           live=false
           if [[ $GITHUB_REF == refs/heads/main ]]; then
             case $EVENT in
-              schedule) [[ $ENABLED != true ]] || live=true ;;
+              schedule) [[ $ENABLED != true || $GITHUB_REPOSITORY != aurora-silicon/alarm-aurora ]] || live=true ;;
               workflow_dispatch) [[ $DRY_RUN != false ]] || live=true ;;
             esac
           fi
